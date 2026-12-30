@@ -5,14 +5,13 @@
 
 class Book:
     def __init__(self,title,author,):
-        self.title=title
-        self.author=author
-        self.is_lent=False
+        self._title=title
+        self._author=author
+        self._is_lent=False
         
 class Library:
     def __init__(self):
-        
-        self.books=[]
+        self._books=[]
     
     # Add book
     def add_book(self):
