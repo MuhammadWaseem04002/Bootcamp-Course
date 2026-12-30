@@ -43,3 +43,9 @@ df["date"]=pd.to_datetime(df["date"])
 df=df.sort_values("date")
 revenue_per_month=df.groupby(df["date"].dt.month_name(),sort=False)["total"].sum()
 print(f"Renenue per month: {revenue_per_month}")
+
+
+
+# save a per city summary to sales_summary.xlsx
+revenue_per_city.to_csv("sales_summary.csv")
+df.to_excel("sales_summary.xlsx",index=False)
