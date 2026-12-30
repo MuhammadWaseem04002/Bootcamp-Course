@@ -40,7 +40,6 @@ print(f"Revenue per product {revenue_per_product_sort.index[0]} {revenue_per_pro
 
 # Revenue per month
 df["date"]=pd.to_datetime(df["date"])
-revenue_per_month=df.groupby(df["date"].dt.month_name)["total"].sum()
+df=df.sort_values("date")
+revenue_per_month=df.groupby(df["date"].dt.month_name(),sort=False)["total"].sum()
 print(f"Renenue per month: {revenue_per_month}")
-
-
